@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eventzura/calendar",
+	"title": "Events Calendar",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Show your events as a month calendar or a list of upcoming events.",
+	"keywords": [ "events", "calendar", "agenda", "eventzura" ],
+	"textdomain": "eventzura",
+	"attributes": {
+		"view": { "type": "string", "default": "" },
+		"category": { "type": "string", "default": "" },
+		"limit": { "type": "number", "default": 10 },
+		"hideSwitcher": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "eventzura-calendar-editor"
+}

@@ -1,0 +1,496 @@
+/* Eventzura front end. Every selector starts with .eventzura so nothing else on the site is restyled. */
+
+.eventzura,
+.eventzura-details,
+.eventzura-rsvp,
+.eventzura-dates {
+	--eventzura-accent: #2563eb;
+	--eventzura-border: rgba(128, 128, 128, 0.3);
+	--eventzura-soft: rgba(128, 128, 128, 0.08);
+	box-sizing: border-box;
+	margin-block: 1.5em;
+}
+
+.eventzura *,
+.eventzura-details *,
+.eventzura-rsvp * {
+	box-sizing: border-box;
+}
+
+.eventzura .screen-reader-text,
+.eventzura-details .screen-reader-text,
+.eventzura-rsvp .screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	white-space: nowrap;
+}
+
+.eventzura.is-loading .eventzura__body {
+	opacity: 0.5;
+	transition: opacity 0.15s;
+}
+
+/* Toolbar */
+.eventzura__toolbar {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	justify-content: space-between;
+	margin-bottom: 1em;
+}
+
+.eventzura__views {
+	border: 1px solid var(--eventzura-border);
+	border-radius: 6px;
+	display: inline-flex;
+	overflow: hidden;
+}
+
+.eventzura__view {
+	color: inherit;
+	font-size: 0.9em;
+	padding: 0.4em 1em;
+	text-decoration: none;
+}
+
+.eventzura__view.is-current {
+	background: var(--eventzura-accent);
+	color: #fff;
+}
+
+.eventzura__view:focus-visible,
+.eventzura__nav-btn:focus-visible,
+.eventzura__today:focus-visible,
+.eventzura__event:focus-visible,
+.eventzura-btn:focus-visible {
+	outline: 2px solid var(--eventzura-accent);
+	outline-offset: 2px;
+}
+
+.eventzura__filter {
+	align-items: center;
+	display: flex;
+	gap: 0.5em;
+	margin: 0;
+}
+
+.eventzura__filter select {
+	font-size: 0.9em;
+	max-width: 14em;
+	padding: 0.35em 0.5em;
+}
+
+.eventzura.has-js .eventzura__filter-go {
+	display: none;
+}
+
+/* Month navigation */
+.eventzura__nav {
+	align-items: center;
+	display: flex;
+	gap: 0.5em;
+	margin-bottom: 0.75em;
+}
+
+.eventzura__title {
+	flex: 1;
+	font-size: 1.25em;
+	margin: 0;
+	text-align: center;
+}
+
+.eventzura__nav-btn,
+.eventzura__today {
+	border: 1px solid var(--eventzura-border);
+	border-radius: 6px;
+	color: inherit;
+	line-height: 1;
+	padding: 0.5em 0.8em;
+	text-decoration: none;
+}
+
+.eventzura__nav-btn {
+	font-size: 1.2em;
+}
+
+.eventzura__today {
+	font-size: 0.85em;
+}
+
+/* Month grid */
+.eventzura__grid {
+	border-collapse: collapse;
+	margin: 0;
+	table-layout: fixed;
+	width: 100%;
+}
+
+.eventzura__grid th {
+	border: 0;
+	font-size: 0.8em;
+	font-weight: 600;
+	padding: 0.4em 0.2em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.eventzura__grid abbr {
+	text-decoration: none;
+}
+
+.eventzura__day {
+	border: 1px solid var(--eventzura-border);
+	height: 7em;
+	padding: 0.25em;
+	vertical-align: top;
+}
+
+.eventzura__day.is-other {
+	background: var(--eventzura-soft);
+}
+
+.eventzura__day.is-other .eventzura__num {
+	opacity: 0.5;
+}
+
+.eventzura__num {
+	display: block;
+	font-size: 0.85em;
+	line-height: 1.6;
+	text-align: right;
+}
+
+.eventzura__day.is-today .eventzura__num {
+	color: var(--eventzura-accent);
+	font-weight: 700;
+}
+
+.eventzura__date {
+	display: none;
+}
+
+.eventzura__events {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.eventzura__events li {
+	margin: 0 0 2px;
+	padding: 0;
+}
+
+.eventzura__event {
+	background: var(--eventzura-accent);
+	border-radius: 4px;
+	color: #fff;
+	display: -webkit-box;
+	font-size: 0.72em;
+	line-height: 1.3;
+	overflow: hidden;
+	hyphens: auto;
+	overflow-wrap: break-word;
+	padding: 3px 5px;
+	text-decoration: none;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+}
+
+.eventzura__event:hover,
+.eventzura__event:focus {
+	color: #fff;
+	filter: brightness(0.9);
+}
+
+.eventzura__event.is-past {
+	opacity: 0.55;
+}
+
+.eventzura__time {
+	display: block;
+	font-size: 0.9em;
+	font-weight: 600;
+	opacity: 0.9;
+}
+
+.eventzura__none {
+	margin: 1em 0;
+	text-align: center;
+}
+
+/* List */
+.eventzura__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.eventzura__month h2 {
+	border-bottom: 1px solid var(--eventzura-border);
+	font-size: 1.1em;
+	margin: 1.25em 0 0.5em;
+	padding-bottom: 0.3em;
+}
+
+.eventzura__month:first-child h2 {
+	margin-top: 0;
+}
+
+.eventzura__item {
+	align-items: flex-start;
+	display: flex;
+	gap: 1em;
+	margin: 0;
+	padding: 0.75em 0;
+}
+
+.eventzura__badge {
+	border: 1px solid var(--eventzura-border);
+	border-radius: 8px;
+	flex: 0 0 3.5em;
+	overflow: hidden;
+	text-align: center;
+}
+
+.eventzura__badge-month {
+	background: var(--eventzura-accent);
+	color: #fff;
+	display: block;
+	font-size: 0.7em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	padding: 2px 0;
+	text-transform: uppercase;
+}
+
+.eventzura__badge-day {
+	display: block;
+	font-size: 1.4em;
+	font-weight: 700;
+	line-height: 1.5;
+}
+
+.eventzura__item-title {
+	font-size: 1.1em;
+	margin: 0 0 0.2em;
+}
+
+.eventzura__item-when,
+.eventzura__item-where {
+	font-size: 0.9em;
+	margin: 0;
+}
+
+.eventzura__item-where {
+	opacity: 0.8;
+}
+
+.eventzura__more,
+.eventzura__subscribe {
+	font-size: 0.9em;
+	margin: 1em 0 0;
+	text-align: center;
+}
+
+.eventzura__subscribe {
+	text-align: right;
+}
+
+/* Buttons */
+.eventzura-btn,
+.eventzura__more-btn {
+	border: 1px solid var(--eventzura-border);
+	border-radius: 6px;
+	color: inherit;
+	cursor: pointer;
+	display: inline-block;
+	font-size: 0.9em;
+	line-height: 1.3;
+	margin: 0 0.3em 0.4em 0;
+	padding: 0.5em 1em;
+	text-decoration: none;
+}
+
+.eventzura-btn--primary {
+	background: var(--eventzura-accent);
+	border-color: var(--eventzura-accent);
+	color: #fff;
+}
+
+.eventzura-btn--primary:hover,
+.eventzura-btn--primary:focus {
+	color: #fff;
+	filter: brightness(0.9);
+}
+
+/* Event page */
+.eventzura-details {
+	border: 1px solid var(--eventzura-border);
+	border-left: 4px solid var(--eventzura-accent);
+	border-radius: 6px;
+	padding: 1em 1.25em;
+}
+
+.eventzura-details__list {
+	margin: 0 0 0.75em;
+}
+
+.eventzura-details__row {
+	display: flex;
+	gap: 1em;
+	padding: 0.3em 0;
+}
+
+.eventzura-details__row dt {
+	flex: 0 0 6em;
+	font-weight: 600;
+	margin: 0;
+}
+
+.eventzura-details__row dd {
+	margin: 0;
+}
+
+.eventzura-details__repeat,
+.eventzura-details__past {
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.eventzura-details__map {
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+.eventzura-details__actions {
+	margin: 0;
+}
+
+.eventzura-dates__title,
+.eventzura-rsvp__title {
+	font-size: 1.2em;
+	margin: 0 0 0.5em;
+}
+
+/* RSVP */
+.eventzura-rsvp {
+	border: 1px solid var(--eventzura-border);
+	border-radius: 6px;
+	padding: 1em 1.25em;
+}
+
+.eventzura-rsvp__field {
+	margin: 0 0 0.75em;
+}
+
+.eventzura-rsvp__field label {
+	display: block;
+	font-size: 0.9em;
+	font-weight: 600;
+	margin-bottom: 0.25em;
+}
+
+.eventzura-rsvp__field input,
+.eventzura-rsvp__field select {
+	font-size: 1em;
+	max-width: 24em;
+	padding: 0.5em;
+	width: 100%;
+}
+
+.eventzura-rsvp__field select {
+	max-width: 8em;
+}
+
+.eventzura-rsvp__hp {
+	left: -9999px;
+	position: absolute;
+}
+
+.eventzura-rsvp__submit {
+	margin: 0;
+}
+
+.eventzura-rsvp__notice {
+	border-left: 4px solid;
+	margin: 0 0 1em;
+	padding: 0.6em 0.9em;
+}
+
+.eventzura-rsvp__notice--success {
+	background: rgba(22, 163, 74, 0.1);
+	border-color: #16a34a;
+}
+
+.eventzura-rsvp__notice--error {
+	background: rgba(220, 38, 38, 0.1);
+	border-color: #dc2626;
+}
+
+.eventzura-rsvp__left {
+	font-size: 0.9em;
+	font-weight: 600;
+	margin: 0 0 0.75em;
+}
+
+/* Small screens: the grid becomes a list of days that have events. */
+@media (max-width: 640px) {
+	.eventzura__grid,
+	.eventzura__grid tbody,
+	.eventzura__grid tr,
+	.eventzura__day {
+		display: block;
+		width: 100%;
+	}
+
+	.eventzura__grid thead,
+	.eventzura__day.is-empty,
+	.eventzura__num {
+		display: none;
+	}
+
+	.eventzura__day {
+		border-width: 0 0 1px;
+		height: auto;
+		padding: 0.6em 0;
+	}
+
+	.eventzura__day.is-other {
+		background: none;
+	}
+
+	.eventzura__date {
+		display: block;
+		font-size: 0.85em;
+		font-weight: 600;
+		margin-bottom: 0.3em;
+	}
+
+	.eventzura__event {
+		display: block;
+		font-size: 0.9em;
+		padding: 5px 8px;
+	}
+
+	.eventzura__time {
+		display: inline;
+	}
+
+	.eventzura-details__row {
+		display: block;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.eventzura.is-loading .eventzura__body {
+		transition: none;
+	}
+}

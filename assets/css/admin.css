@@ -1,0 +1,88 @@
+/* Eventzura admin. Loaded on Eventzura screens only. */
+
+.eventzura-box__group {
+	border: 0;
+	border-bottom: 1px solid #dcdcde;
+	margin: 0;
+	padding: 12px 0;
+}
+
+.eventzura-box__group:last-child {
+	border-bottom: 0;
+}
+
+.eventzura-box__group > legend {
+	font-size: 14px;
+	font-weight: 600;
+	padding: 0;
+}
+
+.eventzura-box__row {
+	border: 0;
+	margin: 8px 0;
+	padding: 0;
+}
+
+.eventzura-box__row > label:first-child,
+.eventzura-box__row > legend {
+	display: inline-block;
+	font-weight: 500;
+	min-width: 150px;
+}
+
+.eventzura-box__row > legend {
+	float: left;
+}
+
+.eventzura-box [hidden] {
+	display: none !important;
+}
+
+.eventzura-weekday {
+	display: inline-block;
+	margin-right: 10px;
+}
+
+.eventzura-repeat {
+	background: #f6f7f7;
+	border-left: 3px solid #2271b1;
+	margin-top: 8px;
+	padding: 4px 12px;
+}
+
+.eventzura-missing {
+	color: #b32d2e;
+}
+
+.eventzura-admin__filters {
+	margin: 12px 0;
+}
+
+.eventzura-col-small {
+	width: 90px;
+}
+
+.eventzura-delete {
+	color: #b32d2e;
+}
+
+.eventzura-card {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	margin: 16px 0;
+	max-width: 800px;
+	padding: 4px 16px 12px;
+}
+
+.eventzura-card h2 {
+	font-size: 14px;
+}
+
+@media (max-width: 782px) {
+	.eventzura-box__row > label:first-child,
+	.eventzura-box__row > legend {
+		display: block;
+		float: none;
+		margin-bottom: 4px;
+	}
+}
